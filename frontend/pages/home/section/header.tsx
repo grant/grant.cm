@@ -7,9 +7,9 @@ export default function SectionHeader() {
           <br />
           Timmerman
         </h1>
-        <h3 className="mb-[35px] px-4 text-[24px] font-normal leading-tight text-ink sm:mb-[50px] sm:text-[36px]">
+        <p className="mb-[35px] px-4 text-[24px] font-normal leading-tight text-ink sm:mb-[50px] sm:text-[36px]">
           Full-Stack Software Engineer
-        </h3>
+        </p>
         <ul className="text-ink">
           {[
             {link: '#about', title: 'About'},

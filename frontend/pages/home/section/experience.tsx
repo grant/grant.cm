@@ -621,10 +621,10 @@ function renderExperience(experience: Experience) {
               className="mb-4 last:mb-0"
             >
               <div>
-                <h5 className="float-left">
+                <h3 className="float-left">
                   {experience.company} - {role.title}
-                </h5>
-                <h6 className="float-right">{role.dateRange}</h6>
+                </h3>
+                <p className="float-right text-[18px]">{role.dateRange}</p>
                 <div className="clear-both"></div>
               </div>
               <div className="mx-auto mt-2 text-white">

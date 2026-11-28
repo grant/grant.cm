@@ -10,7 +10,7 @@ const contentSecurityPolicy = [
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
-  "font-src 'self' https://themes.googleusercontent.com",
+  "font-src 'self'",
   "connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://region1.google-analytics.com",
   'frame-src https://calendar.google.com',
   "frame-ancestors 'none'",
@@ -34,6 +34,18 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  images: {
+    // AVIF is ~20-30% smaller than WebP at the same quality; WebP is the
+    // fallback. Remote optimization is restricted to YouTube thumbnails.
+    formats: ['image/avif', 'image/webp'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'i.ytimg.com',
+        pathname: '/vi/**',
+      },
+    ],
+  },
   async headers() {
     return [
       {

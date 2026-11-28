@@ -8,6 +8,33 @@ export const siteDescription =
 const siteUrl = 'https://grant.cm';
 const siteImage = `${siteUrl}/og.png`;
 
+// Machine-readable identity for the home page (rendered by pages/index.tsx).
+// Every fact here is also visible on the site: name, role, employer, and the
+// public profile links in the footer.
+export const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    '@id': 'https://grant.cm/#person',
+    name: siteTitle,
+    jobTitle: 'Full-Stack Software Engineer',
+    description: siteDescription,
+    image: `${siteUrl}/images/profile.png`,
+    url: siteUrl,
+    worksFor: {
+      '@type': 'Organization',
+      name: 'Cartesia',
+    },
+    sameAs: [
+      'https://www.github.com/grant',
+      'https://www.linkedin.com/in/granttimmerman',
+      'https://www.twitter.com/granttimmerman',
+      'https://medium.com/@granttimmerman',
+    ],
+  },
+};
+
 export default function Layout({children}: {children: React.ReactNode}) {
   return (
     <div className="w-full h-full">
@@ -29,6 +56,14 @@ export default function Layout({children}: {children: React.ReactNode}) {
         <meta name="twitter:image:alt" content="Grant Timmerman" />
       </Head>
       <GoogleAnalytics />
+      {/* Skip link: first focusable element on every page. The :focus-visible
+          outline in globals.css makes it visible when focused. */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:text-ink"
+      >
+        Skip to content
+      </a>
       {/* <header className={styles.header}>
         {home ? (
           <>

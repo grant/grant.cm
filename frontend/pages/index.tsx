@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import Layout, {siteTitle} from '../components/layout';
+import Layout, {siteTitle, personJsonLd} from '../components/layout';
 import SectionHeader from './home/section/header';
 import SectionAbout from './home/section/about';
 import SectionProjects from './home/section/projects';
@@ -11,13 +11,19 @@ export default function Home() {
     <Layout>
       <Head key="head">
         <title>{siteTitle}</title>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{__html: JSON.stringify(personJsonLd)}}
+        />
       </Head>
-      <SectionHeader key="header" />
-      <SectionAbout key="about" />
-      <SectionExperience key="experience" />
-      {/* TODO: Talks */}
-      <SectionProjects key="projects" />
-      <SectionFooter key="footer" />
+      <main id="main-content" tabIndex={-1}>
+        <SectionHeader key="header" />
+        <SectionAbout key="about" />
+        <SectionExperience key="experience" />
+        {/* TODO: Talks */}
+        <SectionProjects key="projects" />
+        <SectionFooter key="footer" />
+      </main>
     </Layout>
   );
 }

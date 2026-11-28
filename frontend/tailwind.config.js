@@ -87,9 +87,14 @@ module.exports = {
         normal: '200ms',
       },
       fontFamily: {
-        montserrat: ['Montserrat', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        montserrat: [
+          'var(--font-montserrat)',
+          'Helvetica Neue',
+          'Arial',
+          'sans-serif',
+        ],
         normal: [
-          'Open Sans',
+          'var(--font-open-sans)',
           'Helvetica Neue Thin',
           'HelveticaNeue-Thin',
           'helvetica neue',

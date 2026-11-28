@@ -56,6 +56,8 @@ export default function SecondaryShell({
           </div>
         </header>
         <main
+          id="main-content"
+          tabIndex={-1}
           className={
             fullBleed
               ? 'min-h-[calc(100vh-158px)] flex-1'

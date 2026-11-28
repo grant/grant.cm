@@ -1,0 +1,27 @@
+# robots.txt for grant.cm
+# Allow all crawlers, including AI search crawlers. The point of this site
+# is to be found. If a crawler policy ever needs to change (e.g. disallow
+# training crawlers), that is a one-line change in this file.
+User-agent: *
+Allow: /
+
+# AI search crawlers (purpose-specific tokens, allowed explicitly)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://grant.cm/sitemap.xml
