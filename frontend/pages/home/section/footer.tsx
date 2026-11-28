@@ -1,9 +1,8 @@
+import {profileLinks} from '../../../data/profile';
+
 export default function SectionFooter() {
   const links = [
-    {href: 'https://www.github.com/grant', label: 'GitHub'},
-    {href: 'https://www.linkedin.com/in/granttimmerman', label: 'LinkedIn'},
-    {href: 'https://www.twitter.com/granttimmerman', label: 'Twitter'},
-    {href: 'https://medium.com/@granttimmerman', label: 'Medium'},
+    ...profileLinks,
     {
       href: 'mailto:granttimmerman@gmail.com?subject=Hello%20Grant!&amp;body=Hey%20Grant,%20',
       label: 'Contact',

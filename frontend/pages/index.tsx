@@ -1,5 +1,6 @@
 import Head from 'next/head';
-import Layout, {siteTitle, personJsonLd} from '../components/layout';
+import Layout from '../components/layout';
+import {personJsonLd, profileName} from '../data/profile';
 import SectionHeader from './home/section/header';
 import SectionAbout from './home/section/about';
 import SectionProjects from './home/section/projects';
@@ -10,7 +11,7 @@ export default function Home() {
   return (
     <Layout>
       <Head key="head">
-        <title>{siteTitle}</title>
+        <title>{profileName}</title>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{__html: JSON.stringify(personJsonLd)}}

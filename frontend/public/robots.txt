@@ -2,26 +2,54 @@
 # Allow all crawlers, including AI search crawlers. The point of this site
 # is to be found. If a crawler policy ever needs to change (e.g. disallow
 # training crawlers), that is a one-line change in this file.
+#
+# The utility pages below stay reachable by direct link, but they are not
+# part of the public surface, so they are out of the sitemap and disallowed
+# here: /cal is a personal calendar embed, /dinner is a personal utility
+# page, and /consulting/<minutes> are Stripe checkout redirects (the
+# /consulting landing page itself stays allowed). /watersf is a redirect to
+# a public app, so it is out of the sitemap but not disallowed.
 User-agent: *
 Allow: /
+Disallow: /cal
+Disallow: /dinner
+Disallow: /consulting/
 
 # AI search crawlers (purpose-specific tokens, allowed explicitly)
 User-agent: GPTBot
 Allow: /
+Disallow: /cal
+Disallow: /dinner
+Disallow: /consulting/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /cal
+Disallow: /dinner
+Disallow: /consulting/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /cal
+Disallow: /dinner
+Disallow: /consulting/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /cal
+Disallow: /dinner
+Disallow: /consulting/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /cal
+Disallow: /dinner
+Disallow: /consulting/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /cal
+Disallow: /dinner
+Disallow: /consulting/
 
 Sitemap: https://grant.cm/sitemap.xml

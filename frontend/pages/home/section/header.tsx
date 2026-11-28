@@ -1,3 +1,5 @@
+import {profileHeadline} from '../../../data/profile';
+
 export default function SectionHeader() {
   return (
     <section className="relative bg-gradient-to-r from-primary-start to-primary-end h-full overflow-hidden text-center [box-shadow:inset_0_-20px_20px_-20px_rgba(0,0,0,0.35)] [&>_.title]:cursor-pointer">
@@ -8,7 +10,7 @@ export default function SectionHeader() {
           Timmerman
         </h1>
         <p className="mb-[35px] px-4 text-[24px] font-normal leading-tight text-ink sm:mb-[50px] sm:text-[36px]">
-          Full-Stack Software Engineer
+          {profileHeadline}
         </p>
         <ul className="text-ink">
           {[

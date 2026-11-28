@@ -1,39 +1,8 @@
 import Head from 'next/head';
 import Script from 'next/script';
+import {profileName, siteDescription, siteUrl} from '../data/profile';
 
-export const siteTitle = 'Grant Timmerman';
-export const siteDescription =
-  'Grant Timmerman is a full-stack software engineer and open source ' +
-  'enthusiast building real-time voice AI at Cartesia.';
-const siteUrl = 'https://grant.cm';
 const siteImage = `${siteUrl}/og.png`;
-
-// Machine-readable identity for the home page (rendered by pages/index.tsx).
-// Every fact here is also visible on the site: name, role, employer, and the
-// public profile links in the footer.
-export const personJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  mainEntity: {
-    '@type': 'Person',
-    '@id': 'https://grant.cm/#person',
-    name: siteTitle,
-    jobTitle: 'Full-Stack Software Engineer',
-    description: siteDescription,
-    image: `${siteUrl}/images/profile.png`,
-    url: siteUrl,
-    worksFor: {
-      '@type': 'Organization',
-      name: 'Cartesia',
-    },
-    sameAs: [
-      'https://www.github.com/grant',
-      'https://www.linkedin.com/in/granttimmerman',
-      'https://www.twitter.com/granttimmerman',
-      'https://medium.com/@granttimmerman',
-    ],
-  },
-};
 
 export default function Layout({children}: {children: React.ReactNode}) {
   return (
@@ -43,14 +12,14 @@ export default function Layout({children}: {children: React.ReactNode}) {
         <meta name="description" content={siteDescription} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={siteUrl} />
-        <meta property="og:title" content={siteTitle} />
+        <meta property="og:title" content={profileName} />
         <meta property="og:description" content={siteDescription} />
         <meta property="og:image" content={siteImage} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="Grant Timmerman" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={siteTitle} />
+        <meta name="twitter:title" content={profileName} />
         <meta name="twitter:description" content={siteDescription} />
         <meta name="twitter:image" content={siteImage} />
         <meta name="twitter:image:alt" content="Grant Timmerman" />
