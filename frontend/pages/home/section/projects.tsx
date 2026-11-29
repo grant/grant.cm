@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import {Project, projects} from '../../../data/projects';
 
 const cardColors: Record<string, string> = {
@@ -80,11 +81,17 @@ function renderProject(project: Project) {
         aria-label={`${project.title} on GitHub`}
       >
         <div className="flex flex-1 items-center justify-center px-5 pb-1 pt-4">
-          <img
-            className={`w-[58%] max-w-[7.25rem] ${isSpecialImage ? 'pt-[10px]' : ''}`}
-            src={imgURL}
-            alt=""
-          />
+          <div
+            className={`relative aspect-square w-[58%] max-w-[7.25rem] ${isSpecialImage ? 'pt-[10px]' : ''}`}
+          >
+            <Image
+              src={imgURL}
+              alt=""
+              fill
+              sizes="116px"
+              className="object-contain"
+            />
+          </div>
         </div>
         <div className="flex min-h-[5.25rem] flex-col justify-center bg-black/40 px-3 py-2">
           <h3 className="text-xsmall font-bold uppercase leading-tight">

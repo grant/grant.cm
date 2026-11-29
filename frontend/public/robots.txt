@@ -1,0 +1,68 @@
+# robots.txt for grant.cm
+# Allow all crawlers, including AI search crawlers. The point of this site
+# is to be found. If a crawler policy ever needs to change (e.g. disallow
+# training crawlers), that is a one-line change in this file.
+#
+# The utility pages below stay reachable by direct link, but they are not
+# part of the public surface, so they are out of the sitemap and disallowed
+# here: /cal is a personal calendar embed, /dinner is a personal utility
+# page, and /consulting/<minutes> are Stripe checkout redirects (the
+# /consulting landing page itself stays allowed). /watersf is a redirect to
+# a public app, so it is out of the sitemap but not disallowed.
+#
+# /resume is a PRIVATE URL: no machine — no crawler, search engine, or AI
+# bot — should be able to see it. It is never in the sitemap and is
+# disallowed for every user-agent below, including the AI crawlers. The page
+# stays live by direct link for people Grant shares it with. Never re-add
+# it to the sitemap or allow it in robots.
+User-agent: *
+Allow: /
+Disallow: /cal
+Disallow: /dinner
+Disallow: /consulting/
+Disallow: /resume
+
+# AI search crawlers (purpose-specific tokens, allowed explicitly)
+User-agent: GPTBot
+Allow: /
+Disallow: /cal
+Disallow: /dinner
+Disallow: /consulting/
+Disallow: /resume
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /cal
+Disallow: /dinner
+Disallow: /consulting/
+Disallow: /resume
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /cal
+Disallow: /dinner
+Disallow: /consulting/
+Disallow: /resume
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /cal
+Disallow: /dinner
+Disallow: /consulting/
+Disallow: /resume
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /cal
+Disallow: /dinner
+Disallow: /consulting/
+Disallow: /resume
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /cal
+Disallow: /dinner
+Disallow: /consulting/
+Disallow: /resume
+
+Sitemap: https://grant.cm/sitemap.xml

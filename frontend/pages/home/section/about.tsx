@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import {PageTitle} from '../../../components/pageTitle';
+import {profileCurrentWork, profileEmployer} from '../../../data/profile';
 
 export default function SectionAbout() {
   return (
@@ -20,7 +21,7 @@ export default function SectionAbout() {
         <em className="font-bold">Hello there!</em> I'm Grant Timmerman. I built
         Cloud Functions and App Engine serverless runtimes—Functions Framework,
         java17, ruby30—and created clasp, the Apps Script CLI (25k+ req/day).
-        Now I'm at Cartesia building real-time voice AI.
+        Now I'm at {profileEmployer} {profileCurrentWork}.
       </p>
     </section>
   );

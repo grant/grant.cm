@@ -28,7 +28,7 @@ test.describe('mobile homepage', () => {
     await page.goto('/', {waitUntil: 'networkidle'});
     await page.evaluate(() => document.fonts.ready);
 
-    for (const selector of ['h1', 'h1 + h3']) {
+    for (const selector of ['h1', 'h1 + p']) {
       const textRects = await page.locator(selector).evaluate(element => {
         const range = document.createRange();
         range.selectNodeContents(element);
@@ -253,7 +253,7 @@ test('uses accessible homepage foreground colors', async ({page}) => {
   await page.goto('/');
 
   await expect(page.locator('h1')).toHaveCSS('color', 'rgb(31, 41, 51)');
-  await expect(page.locator('h1 + h3')).toHaveCSS('color', 'rgb(31, 41, 51)');
+  await expect(page.locator('h1 + p')).toHaveCSS('color', 'rgb(31, 41, 51)');
   await expect(page.getByRole('link', {name: 'About', exact: true})).toHaveCSS(
     'color',
     'rgb(31, 41, 51)',

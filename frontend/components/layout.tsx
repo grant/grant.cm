@@ -1,11 +1,7 @@
 import Head from 'next/head';
 import Script from 'next/script';
+import {profileName, siteDescription, siteUrl} from '../data/profile';
 
-export const siteTitle = 'Grant Timmerman';
-export const siteDescription =
-  'Grant Timmerman is a full-stack software engineer and open source ' +
-  'enthusiast building real-time voice AI at Cartesia.';
-const siteUrl = 'https://grant.cm';
 const siteImage = `${siteUrl}/og.png`;
 
 export default function Layout({children}: {children: React.ReactNode}) {
@@ -16,19 +12,27 @@ export default function Layout({children}: {children: React.ReactNode}) {
         <meta name="description" content={siteDescription} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={siteUrl} />
-        <meta property="og:title" content={siteTitle} />
+        <meta property="og:title" content={profileName} />
         <meta property="og:description" content={siteDescription} />
         <meta property="og:image" content={siteImage} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="Grant Timmerman" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={siteTitle} />
+        <meta name="twitter:title" content={profileName} />
         <meta name="twitter:description" content={siteDescription} />
         <meta name="twitter:image" content={siteImage} />
         <meta name="twitter:image:alt" content="Grant Timmerman" />
       </Head>
       <GoogleAnalytics />
+      {/* Skip link: first focusable element on every page. The :focus-visible
+          outline in globals.css makes it visible when focused. */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:text-ink"
+      >
+        Skip to content
+      </a>
       {/* <header className={styles.header}>
         {home ? (
           <>

@@ -1,5 +1,6 @@
 import Head from 'next/head';
-import Layout, {siteTitle} from '../components/layout';
+import Layout from '../components/layout';
+import {personJsonLd, profileName} from '../data/profile';
 import SectionHeader from './home/section/header';
 import SectionAbout from './home/section/about';
 import SectionProjects from './home/section/projects';
@@ -10,13 +11,22 @@ export default function Home() {
   return (
     <Layout>
       <Head key="head">
-        <title>{siteTitle}</title>
+        <title>{profileName}</title>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{__html: JSON.stringify(personJsonLd)}}
+        />
       </Head>
-      <SectionHeader key="header" />
-      <SectionAbout key="about" />
-      <SectionExperience key="experience" />
-      {/* TODO: Talks */}
-      <SectionProjects key="projects" />
+      <main id="main-content" tabIndex={-1}>
+        <SectionHeader key="header" />
+        <SectionAbout key="about" />
+        <SectionExperience key="experience" />
+        {/* TODO: Talks */}
+        <SectionProjects key="projects" />
+      </main>
+      {/* Footer lives outside <main>: a <footer> nested in <main> loses its
+          contentinfo landmark role, and the skip-link target is the main
+          content, not the footer. */}
       <SectionFooter key="footer" />
     </Layout>
   );

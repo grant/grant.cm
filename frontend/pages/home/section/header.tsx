@@ -1,15 +1,17 @@
+import {profileHeadline} from '../../../data/profile';
+
 export default function SectionHeader() {
   return (
-    <section className="relative bg-gradient-to-r from-primary-start to-primary-end h-full overflow-hidden text-center [box-shadow:inset_0_-20px_20px_-20px_rgba(0,0,0,0.35)] [&>_.title]:cursor-pointer">
+    <section className="relative bg-gradient-to-r from-primary-start to-primary-end min-h-screen overflow-hidden text-center [box-shadow:inset_0_-20px_20px_-20px_rgba(0,0,0,0.35)] [&>_.title]:cursor-pointer">
       <div className="absolute inset-0 flex h-full w-full flex-col justify-center">
-        <h1 className="mx-0 px-0 py-5 pb-[10px] text-center font-montserrat text-[52px] font-bold uppercase leading-none tracking-[5px] text-ink sm:m-3 sm:ml-1 sm:text-[80px] sm:tracking-[9px]">
+        <h1 className="mx-0 px-0 py-5 pb-[10px] text-center font-montserrat text-[48px] font-bold uppercase leading-none tracking-[5px] text-ink sm:m-3 sm:ml-1 sm:text-[80px] sm:tracking-[9px]">
           Grant
           <br />
           Timmerman
         </h1>
-        <h3 className="mb-[35px] px-4 text-[24px] font-normal leading-tight text-ink sm:mb-[50px] sm:text-[36px]">
-          Full-Stack Software Engineer
-        </h3>
+        <p className="mb-[35px] px-4 text-[24px] font-normal leading-tight text-ink sm:mb-[50px] sm:text-[36px]">
+          {profileHeadline}
+        </p>
         <ul className="text-ink">
           {[
             {link: '#about', title: 'About'},

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import SecondaryShell from '../../components/secondaryShell';
 import {VIDEOS} from '../../data/videos';
 import {prettyDate} from '../../utils/dates';
@@ -28,10 +29,13 @@ export default function Videos() {
               <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[72px] text-white/70 transition group-hover:text-white">
                 ▶
               </span>
-              <img
+              <Image
                 src={video.thumbnail}
                 className="aspect-video w-full object-cover"
                 alt=""
+                width={320}
+                height={180}
+                sizes="(max-width: 700px) 100vw, (max-width: 1080px) 50vw, 33vw"
               />
             </div>
             <div className="p-4">
