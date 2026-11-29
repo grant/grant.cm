@@ -23,8 +23,11 @@ export default function Home() {
         <SectionExperience key="experience" />
         {/* TODO: Talks */}
         <SectionProjects key="projects" />
-        <SectionFooter key="footer" />
       </main>
+      {/* Footer lives outside <main>: a <footer> nested in <main> loses its
+          contentinfo landmark role, and the skip-link target is the main
+          content, not the footer. */}
+      <SectionFooter key="footer" />
     </Layout>
   );
 }
