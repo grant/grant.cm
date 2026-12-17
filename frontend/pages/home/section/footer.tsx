@@ -4,7 +4,7 @@ export default function SectionFooter() {
   const links = [
     ...profileLinks,
     {
-      href: 'mailto:granttimmerman@gmail.com?subject=Hello%20Grant!&amp;body=Hey%20Grant,%20',
+      href: 'mailto:granttimmerman@gmail.com?subject=Hello%20Grant!&body=Hey%20Grant,%20',
       label: 'Contact',
     },
   ];

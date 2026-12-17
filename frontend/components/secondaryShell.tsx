@@ -25,7 +25,9 @@ export default function SecondaryShell({
   return (
     <Layout>
       <Head>
-        <title>{title} | Grant Timmerman</title>
+        {/* A single string child: with several children (<title>{title} | …</title>)
+            the rendered <title> came out empty on every secondary page. */}
+        <title>{`${title} | Grant Timmerman`}</title>
       </Head>
       <div
         data-accent={accent}
