@@ -32,7 +32,7 @@ test('uses coral for actions and teal for secondary information', async ({
   await page.goto('/videos');
   await expect(page.locator('main time, main p').first()).toHaveCSS(
     'color',
-    'rgb(73, 161, 167)',
+    'rgb(58, 127, 132)',
   );
 });
 

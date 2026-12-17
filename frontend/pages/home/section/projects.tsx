@@ -78,7 +78,6 @@ function renderProject(project: Project) {
       <a
         className="group relative flex h-full min-h-[12.5rem] w-full flex-col"
         href={project.url.github}
-        aria-label={`${project.title} on GitHub`}
       >
         <div className="flex flex-1 items-center justify-center px-5 pb-1 pt-4">
           <div

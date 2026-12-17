@@ -19,7 +19,7 @@ export default function Videos() {
   return (
     <SecondaryShell title="Videos" accent="teal">
       <div className="grid grid-cols-3 gap-8 max-[1080px]:grid-cols-2 max-[700px]:grid-cols-1">
-        {videoData.map(video => (
+        {videoData.map((video, index) => (
           <a
             className="group block overflow-hidden rounded-lg border border-muted bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             href={video.url}
@@ -35,12 +35,14 @@ export default function Videos() {
                 alt=""
                 width={320}
                 height={180}
+                // The first row is above the fold and holds the LCP image.
+                priority={index < 3}
                 sizes="(max-width: 700px) 100vw, (max-width: 1080px) 50vw, 33vw"
               />
             </div>
             <div className="p-4">
               <h2 className="font-bold">{video.title}</h2>
-              <p className="mt-1 text-small text-secondary-dark">
+              <p className="mt-1 text-small text-[rgb(58,127,132)]">
                 {video.date ? prettyDate(video.date) : null}
               </p>
             </div>

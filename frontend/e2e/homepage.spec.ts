@@ -137,11 +137,12 @@ test('shows compact earlier experience and all projects', async ({page}) => {
   );
   await expect(earlierExperienceDetail).toHaveCSS('display', 'block');
   await expect(earlierExperienceDetail).toHaveClass(/text-white\/80/);
+  await expect(page.getByRole('link', {name: /^ts2gas/})).toHaveAttribute(
+    'href',
+    'https://github.com/grant/ts2gas',
+  );
   await expect(
-    page.getByRole('link', {name: 'ts2gas on GitHub'}),
-  ).toHaveAttribute('href', 'https://github.com/grant/ts2gas');
-  await expect(
-    page.getByRole('link', {name: 'Computer Checklist on GitHub'}),
+    page.getByRole('link', {name: /^Computer Checklist/}),
   ).toHaveAttribute('href', 'https://github.com/grant/new-computer-checklist');
   await expect(
     page.getByText(
@@ -154,7 +155,7 @@ test('shows compact earlier experience and all projects', async ({page}) => {
     ),
   ).toBeVisible();
 
-  const projectCard = page.getByRole('link', {name: 'ts2gas on GitHub'});
+  const projectCard = page.getByRole('link', {name: /^ts2gas/});
   const projectCardBox = await projectCard.boundingBox();
   expect(projectCardBox?.width).toBeGreaterThanOrEqual(150);
   expect(projectCardBox?.height).toBeGreaterThanOrEqual(160);
