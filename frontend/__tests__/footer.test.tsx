@@ -1,6 +1,6 @@
 import {describe, it, expect} from 'vitest';
 import {render, screen} from '@testing-library/react';
-import SectionFooter from '../pages/home/section/footer';
+import SectionFooter from '../components/home/footer';
 
 describe('SectionFooter', () => {
   it('renders the social links with correct hrefs', () => {

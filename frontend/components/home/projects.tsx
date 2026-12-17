@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import {Project, projects} from '../../../data/projects';
+import {Project, projects} from '../../data/projects';
 
 const cardColors: Record<string, string> = {
   ts2gas: 'rgb(49, 120, 198)',
