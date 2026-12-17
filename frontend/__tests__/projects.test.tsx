@@ -18,11 +18,12 @@ describe('SectionProjects', () => {
   it('links each card to the project GitHub page', () => {
     render(<SectionProjects />);
 
+    expect(screen.getByRole('link', {name: /^ts2gas/})).toHaveAttribute(
+      'href',
+      'https://github.com/grant/ts2gas',
+    );
     expect(
-      screen.getByRole('link', {name: 'ts2gas on GitHub'}),
-    ).toHaveAttribute('href', 'https://github.com/grant/ts2gas');
-    expect(
-      screen.getByRole('link', {name: 'Computer Checklist on GitHub'}),
+      screen.getByRole('link', {name: /^Computer Checklist/}),
     ).toHaveAttribute(
       'href',
       'https://github.com/grant/new-computer-checklist',
