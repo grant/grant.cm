@@ -1,6 +1,6 @@
 import Image from 'next/image';
-import {PageTitle} from '../../../components/pageTitle';
-import {profileCurrentWork, profileEmployer} from '../../../data/profile';
+import {PageTitle} from '../pageTitle';
+import {profileCurrentWork, profileEmployer} from '../../data/profile';
 
 export default function SectionAbout() {
   return (

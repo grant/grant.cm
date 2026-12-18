@@ -1,11 +1,11 @@
 import Head from 'next/head';
 import Layout from '../components/layout';
 import {personJsonLd, profileName} from '../data/profile';
-import SectionHeader from './home/section/header';
-import SectionAbout from './home/section/about';
-import SectionProjects from './home/section/projects';
-import SectionExperience from './home/section/experience';
-import SectionFooter from './home/section/footer';
+import SectionHeader from '../components/home/header';
+import SectionAbout from '../components/home/about';
+import SectionProjects from '../components/home/projects';
+import SectionExperience from '../components/home/experience';
+import SectionFooter from '../components/home/footer';
 
 export default function Home() {
   return (

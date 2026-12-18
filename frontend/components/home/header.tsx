@@ -1,4 +1,4 @@
-import {profileHeadline} from '../../../data/profile';
+import {profileHeadline} from '../../data/profile';
 
 export default function SectionHeader() {
   return (

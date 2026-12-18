@@ -1,6 +1,6 @@
 import {describe, it, expect} from 'vitest';
 import {render, screen} from '@testing-library/react';
-import SectionProjects from '../pages/home/section/projects';
+import SectionProjects from '../components/home/projects';
 import {projects} from '../data/projects';
 
 describe('SectionProjects', () => {

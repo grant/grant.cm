@@ -1,6 +1,6 @@
 import React, {useRef, useState} from 'react';
 import Image from 'next/image';
-import {experiences, type Experience} from '../../../data/experience';
+import {experiences, type Experience} from '../../data/experience';
 
 const recentExperiences = experiences.filter(
   experience => !experience.wasStudent,

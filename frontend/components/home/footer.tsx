@@ -1,4 +1,4 @@
-import {profileLinks} from '../../../data/profile';
+import {profileLinks} from '../../data/profile';
 
 export default function SectionFooter() {
   const links = [
