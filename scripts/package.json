@@ -18,10 +18,10 @@
     "fix": "gts fix"
   },
   "dependencies": {
-    "@google-cloud/storage": "^9.0.0",
+    "@google-cloud/storage": "^9.1.0",
     "axios": "^1.22.0",
     "googleapis": "^190.0.0",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.16"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
