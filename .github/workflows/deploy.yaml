@@ -57,6 +57,12 @@ jobs:
           cd frontend
           pnpm install --frozen-lockfile
           pnpm run deploy
+      - name: Verify GA4 tag on production
+        run: |
+          curl -fsSL https://grant.cm | grep -q "G-VXQLBC7NN1" || {
+            echo "ERROR: Expected GA4 measurement ID G-VXQLBC7NN1 in https://grant.cm"
+            exit 1
+          }
 
   deploy-scripts:
     needs: changes
