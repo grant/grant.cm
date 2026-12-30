@@ -5,10 +5,12 @@ set -e
 gcloud config set account granttimmerman@gmail.com
 
 SERVICE=""
+BUILD_ENV_ARGS=()
 if [[ "${RUN_ENV}" == "PROD" ]]; then
   # Disable update check to avoid prompt
   gcloud config set component_manager/disable_update_check true
   SERVICE="grantcm"
+  BUILD_ENV_ARGS=(--set-build-env-vars "NEXT_PUBLIC_GA_ID=G-VXQLBC7NN1")
 else
   # Default to staging
   SERVICE="grantcm-staging"
@@ -22,4 +24,5 @@ gcloud run deploy "$SERVICE" \
   --project grantcm \
   --region us-central1 \
   --source . \
-  --allow-unauthenticated
+  --allow-unauthenticated \
+  "${BUILD_ENV_ARGS[@]}"
