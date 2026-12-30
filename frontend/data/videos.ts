@@ -9,6 +9,10 @@ export interface Video {
 
 export const VIDEOS: Video[] = [
   {
+    url: 'https://www.youtube.com/watch?v=AR_wclNEUPM',
+    title: 'Introducing Multilingual Voices',
+  },
+  {
     url: 'https://www.youtube.com/watch?v=g6i-mb_3iWM',
     title: 'Websockets with Cloud Run',
     date: '2021-09-09',
