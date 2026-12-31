@@ -4,6 +4,13 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Keyless Google Cloud auth through GitHub OIDC + Workload Identity Federation.
+# The provider only accepts tokens from grant/grant.cm on refs/heads/main.
+# These are resource names, not secrets.
+env:
+  GCP_WORKLOAD_IDENTITY_PROVIDER: projects/968903004981/locations/global/workloadIdentityPools/github-grantcm/providers/grant-grantcm
+  GCP_SERVICE_ACCOUNT: grantcm-sa@grantcm.iam.gserviceaccount.com
+
 jobs:
   # Detect which package changed so we only redeploy what actually changed.
   changes:
@@ -49,7 +56,8 @@ jobs:
       - name: Authenticate to Google Cloud
         uses: 'google-github-actions/auth@v3'
         with:
-          credentials_json: '${{ secrets.GCP_CREDENTIALS }}'
+          workload_identity_provider: ${{ env.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ env.GCP_SERVICE_ACCOUNT }}
       - name: 'Set up Cloud SDK'
         uses: 'google-github-actions/setup-gcloud@v3'
       - name: Deploy Frontend to Cloud Run
@@ -75,7 +83,8 @@ jobs:
       - name: Authenticate to Google Cloud
         uses: 'google-github-actions/auth@v3'
         with:
-          credentials_json: '${{ secrets.GCP_CREDENTIALS }}'
+          workload_identity_provider: ${{ env.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ env.GCP_SERVICE_ACCOUNT }}
       - name: 'Set up Cloud SDK'
         uses: 'google-github-actions/setup-gcloud@v3'
       # The scripts service builds from its Dockerfile in Cloud Build, so no
