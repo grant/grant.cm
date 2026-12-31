@@ -41,17 +41,21 @@ gcloud iam service-accounts add-iam-policy-binding \
   --member="serviceAccount:$PROJECT_NUMBER@cloudbuild.gserviceaccount.com" \
   --role="roles/iam.serviceAccountUser"
 
-# Create and download credentials for the service account
-gcloud iam service-accounts keys create creds.json \
---iam-account $SA_ID@$PROJECT.iam.gserviceaccount.com
-
-# Copy SA to clipboard
-cat creds.json | pbcopy
-
-gh secret set GCP_PROJECT_ID -b $PROJECT
-gh secret set GCP_SA_KEY < creds.json
-rm creds.json
+# Keyless auth: GitHub OIDC + Workload Identity Federation (no JSON keys)
+gcloud iam workload-identity-pools create github-grantcm \
+  --project=$PROJECT --location=global --display-name="GitHub grant/grant.cm"
+gcloud iam workload-identity-pools providers create-oidc grant-grantcm \
+  --project=$PROJECT --location=global --workload-identity-pool=github-grantcm \
+  --issuer-uri="https://token.actions.githubusercontent.com" \
+  --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository,attribute.repository_owner=assertion.repository_owner,attribute.ref=assertion.ref,attribute.event_name=assertion.event_name,attribute.workflow_ref=assertion.workflow_ref" \
+  --attribute-condition="assertion.repository=='grant/grant.cm' && assertion.repository_owner=='grant' && assertion.repository_id=='22802016' && assertion.repository_owner_id=='744973' && assertion.ref=='refs/heads/main'"
+gcloud iam service-accounts add-iam-policy-binding $SA_ID@$PROJECT.iam.gserviceaccount.com \
+  --project=$PROJECT --role=roles/iam.workloadIdentityUser \
+  --member="principalSet://iam.googleapis.com/projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/github-grantcm/attribute.repository/grant/grant.cm"
 ```
+
+`deploy.yaml` sets the provider resource name and service account email as plain
+`env` values and authenticates with `google-github-actions/auth`; no repo secret is needed.
 
 Then future pushes to the default branch will cause a deploy.
 
